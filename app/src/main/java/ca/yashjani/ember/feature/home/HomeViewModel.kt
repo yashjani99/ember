@@ -6,6 +6,7 @@ import ca.yashjani.ember.core.time.TimeSource
 import ca.yashjani.ember.data.db.FastEntity
 import ca.yashjani.ember.data.repo.FastRepository
 import ca.yashjani.ember.data.repo.FastValidationException
+import ca.yashjani.ember.data.repo.ScheduleRepository
 import ca.yashjani.ember.data.settings.SettingsRepository
 import ca.yashjani.ember.domain.fasting.FastMath
 import ca.yashjani.ember.domain.fasting.FastingPreset

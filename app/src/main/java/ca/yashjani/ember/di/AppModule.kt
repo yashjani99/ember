@@ -3,10 +3,13 @@ package ca.yashjani.ember.di
 import ca.yashjani.ember.core.time.SystemTimeSource
 import ca.yashjani.ember.core.time.TimeSource
 import ca.yashjani.ember.data.repo.FastChangeListener
+import ca.yashjani.ember.data.repo.ScheduleChangeListener
+import ca.yashjani.ember.work.AlarmScheduler
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import dagger.multibindings.IntoSet
 import dagger.multibindings.Multibinds
 
 @Module
@@ -15,7 +18,17 @@ abstract class AppModule {
     @Binds
     abstract fun bindTimeSource(impl: SystemTimeSource): TimeSource
 
-    /** Widget, alarms and rewards each contribute a listener with @IntoSet. */
     @Multibinds
     abstract fun fastChangeListeners(): Set<FastChangeListener>
+
+    @Multibinds
+    abstract fun scheduleChangeListeners(): Set<ScheduleChangeListener>
+
+    @Binds
+    @IntoSet
+    abstract fun alarmsOnFastChange(impl: AlarmScheduler): FastChangeListener
+
+    @Binds
+    @IntoSet
+    abstract fun alarmsOnScheduleChange(impl: AlarmScheduler): ScheduleChangeListener
 }

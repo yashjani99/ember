@@ -21,12 +21,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import ca.yashjani.ember.core.designsystem.component.PlaceholderScreen
 import ca.yashjani.ember.feature.designsystem.DesignSystemScreen
 import ca.yashjani.ember.feature.history.HistoryScreen
 import ca.yashjani.ember.feature.home.HomeScreen
 import ca.yashjani.ember.feature.logs.LogsScreen
 import ca.yashjani.ember.feature.profile.ProfileScreen
+import ca.yashjani.ember.feature.schedules.SchedulesScreen
 import ca.yashjani.ember.feature.stages.StagesScreen
 
 @Composable
@@ -70,7 +70,7 @@ fun EmberApp(navController: NavHostController = rememberNavController()) {
             composable<StagesRoute> { entry ->
                 StagesScreen(initialStage = entry.toRoute<StagesRoute>().stage, onBack = navController::popBackStack)
             }
-            composable<SchedulesRoute> { PlaceholderScreen("Schedules") }
+            composable<SchedulesRoute> { SchedulesScreen(onBack = navController::popBackStack) }
             composable<HistoryRoute> { HistoryScreen() }
             composable<LogsRoute> { LogsScreen() }
             composable<ProfileRoute> {
