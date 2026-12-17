@@ -1,0 +1,34 @@
+# Gradle / build
+.gradle/
+.kotlin/
+build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local config (contains SDK path; never commit)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.cxx/
+.externalNativeBuild/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets — signing keys and OAuth/Google config stay local
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+client_secret*.json
+.env
+
+# Claude Code local settings
+.claude/settings.local.json
