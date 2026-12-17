@@ -1,38 +1,45 @@
 package ca.yashjani.ember.core.designsystem.theme
 
+import android.provider.Settings
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalContext
 
-// Placeholder palette for Phase 0. The full design system (plan §7) replaces this in Phase 1.
-// Dynamic colour is intentionally not used.
-private val LightColors =
-    lightColorScheme(
-        primary = Color(0xFFC2410C),
-        onPrimary = Color.White,
-        background = Color(0xFFFFF8F3),
-        surface = Color(0xFFFFF8F3),
-        onBackground = Color(0xFF3B1F3A),
-        onSurface = Color(0xFF3B1F3A)
-    )
-
-private val DarkColors =
-    darkColorScheme(
-        primary = Color(0xFFFF8A4C),
-        onPrimary = Color(0xFF3B1300),
-        background = Color(0xFF211C1A),
-        surface = Color(0xFF211C1A),
-        onBackground = Color(0xFFF5E9E2),
-        onSurface = Color(0xFFF5E9E2)
-    )
+/** True when the user turned on "Remove animations" (animator duration scale = 0). */
+val LocalReduceMotion = staticCompositionLocalOf { false }
 
 @Composable
 fun EmberTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        content = content
-    )
+    val context = LocalContext.current
+    val reduceMotion =
+        remember(context) {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+        }
+    CompositionLocalProvider(
+        LocalEmberColors provides if (darkTheme) DarkExtendedColors else LightExtendedColors,
+        LocalReduceMotion provides reduceMotion
+    ) {
+        // Dynamic colour is intentionally not used: the brand palette is part of the experience.
+        MaterialTheme(
+            colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme,
+            typography = EmberTypography,
+            shapes = EmberShapes,
+            content = content
+        )
+    }
+}
+
+object EmberTheme {
+    val colors: EmberExtendedColors
+        @Composable @ReadOnlyComposable
+        get() = LocalEmberColors.current
+
+    val reduceMotion: Boolean
+        @Composable @ReadOnlyComposable
+        get() = LocalReduceMotion.current
 }

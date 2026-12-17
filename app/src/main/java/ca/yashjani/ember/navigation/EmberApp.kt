@@ -20,6 +20,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import ca.yashjani.ember.feature.designsystem.DesignSystemScreen
 import ca.yashjani.ember.feature.history.HistoryScreen
 import ca.yashjani.ember.feature.home.HomeScreen
 import ca.yashjani.ember.feature.logs.LogsScreen
@@ -32,17 +33,22 @@ fun EmberApp(navController: NavHostController = rememberNavController()) {
 
     Scaffold(
         bottomBar = {
-            NavigationBar {
-                TopLevelDestination.entries.forEach { destination ->
-                    val selected =
-                        currentDestination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = { navController.navigateToTopLevel(destination) },
-                        icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
-                        label = { Text(stringResource(destination.labelRes)) },
-                        modifier = Modifier.testTag(destination.testTag)
-                    )
+            val isTopLevel = TopLevelDestination.entries.any { dest ->
+                currentDestination?.hierarchy?.any { it.hasRoute(dest.route::class) } == true
+            }
+            if (isTopLevel) {
+                NavigationBar {
+                    TopLevelDestination.entries.forEach { destination ->
+                        val selected =
+                            currentDestination?.hierarchy?.any { it.hasRoute(destination.route::class) } == true
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = { navController.navigateToTopLevel(destination) },
+                            icon = { Icon(painterResource(destination.iconRes), contentDescription = null) },
+                            label = { Text(stringResource(destination.labelRes)) },
+                            modifier = Modifier.testTag(destination.testTag)
+                        )
+                    }
                 }
             }
         }
@@ -55,7 +61,10 @@ fun EmberApp(navController: NavHostController = rememberNavController()) {
             composable<HomeRoute> { HomeScreen() }
             composable<HistoryRoute> { HistoryScreen() }
             composable<LogsRoute> { LogsScreen() }
-            composable<ProfileRoute> { ProfileScreen() }
+            composable<ProfileRoute> {
+                ProfileScreen(onOpenDesignSystem = { navController.navigate(DesignSystemRoute) })
+            }
+            composable<DesignSystemRoute> { DesignSystemScreen(onBack = navController::popBackStack) }
         }
     }
 }

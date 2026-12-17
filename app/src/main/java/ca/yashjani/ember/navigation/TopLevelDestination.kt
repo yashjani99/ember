@@ -13,6 +13,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ProfileRoute
 
+@Serializable data object DesignSystemRoute
+
 /** Bottom bar tabs, in display order (plan §7): Home · History · Logs · Profile. */
 enum class TopLevelDestination(
     val route: Any,
