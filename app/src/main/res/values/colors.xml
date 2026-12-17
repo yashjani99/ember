@@ -1,5 +1,3 @@
 <resources>
     <color name="ember_window">#FFFFF8F3</color>
-    <color name="ember_launcher_background">#FFFF6B2C</color>
-    <color name="ember_launcher_foreground">#FFFFF4D6</color>
 </resources>

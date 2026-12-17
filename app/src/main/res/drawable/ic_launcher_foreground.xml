@@ -1,17 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder flame; final icon arrives in Phase 10. -->
+<!--
+  Ember mark: a flame inside a three-quarter progress ring (the fasting timer).
+  Everything sits inside the 66dp adaptive-icon safe zone (radius 33 around 54,54).
+-->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Ring track -->
+    <path
+        android:pathData="M54,54m-27,0a27,27 0,1 1,54 0a27,27 0,1 1,-54 0"
+        android:strokeWidth="4.5"
+        android:strokeColor="#4DFFF6E5"
+        android:fillColor="#00000000" />
+
+    <!-- Ring progress: 270° clockwise from 12 o'clock -->
+    <path
+        android:pathData="M54,27A27,27 0,1 1,27 54"
+        android:strokeWidth="4.5"
+        android:strokeColor="#FFFFF6E5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <!-- Progress head dot -->
+    <path
+        android:pathData="M27,54m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0"
+        android:fillColor="#FFFFFFFF" />
+
     <group
-        android:scaleX="2.5"
-        android:scaleY="2.5"
-        android:translateX="24"
-        android:translateY="24">
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.96"
+        android:scaleY="0.96"
+        android:translateY="0.5">
+        <!-- Outer flame (cream) with the core cut out -->
         <path
-            android:fillColor="@color/ember_launcher_foreground"
-            android:pathData="M13.5,0.67s0.74,2.65 0.74,4.8c0,2.06 -1.35,3.73 -3.41,3.73 -2.07,0 -3.63,-1.67 -3.63,-3.73l0.03,-0.36C5.21,7.51 4,10.62 4,14c0,4.42 3.58,8 8,8s8,-3.58 8,-8C20,8.61 17.41,3.8 13.5,0.67zM11.71,19c-1.78,0 -3.22,-1.4 -3.22,-3.14 0,-1.62 1.05,-2.76 2.81,-3.12 1.77,-0.36 3.6,-1.21 4.62,-2.58 0.39,1.29 0.59,2.65 0.59,4.04 0,2.65 -2.15,4.8 -4.8,4.8z" />
+            android:fillType="evenOdd"
+            android:fillColor="#FFFFF6E5"
+            android:pathData="M54,72C45.2,72 39,65.8 39,57.6C39,51 43,46.5 46.6,42.6C49.4,39.6 51.6,36.4 52,32C57.6,35.2 61.4,40.6 61.6,46.4C63.2,44.8 64.2,43 64.6,40.8C67.6,44.6 69,50.4 69,56.6C69,65.4 62.6,72 54,72Z M54,68C49.6,68 46.4,64.8 46.4,60.6C46.4,56.4 49.4,53.4 51.6,50.6C52.6,49.2 53.2,47.6 53.4,46C57.6,49 61.6,53.6 61.6,60.4C61.6,64.8 58.4,68 54,68Z" />
+        <!-- Glowing core -->
+        <path android:pathData="M54,68C49.6,68 46.4,64.8 46.4,60.6C46.4,56.4 49.4,53.4 51.6,50.6C52.6,49.2 53.2,47.6 53.4,46C57.6,49 61.6,53.6 61.6,60.4C61.6,64.8 58.4,68 54,68Z">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:type="linear"
+                    android:startX="54"
+                    android:startY="46"
+                    android:endX="54"
+                    android:endY="68">
+                    <item android:offset="0" android:color="#FFFFD45C" />
+                    <item android:offset="1" android:color="#FFFFA53A" />
+                </gradient>
+            </aapt:attr>
+        </path>
     </group>
 </vector>
