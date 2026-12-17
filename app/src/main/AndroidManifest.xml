@@ -56,6 +56,18 @@
             </intent-filter>
         </receiver>
 
+        <receiver
+            android:name=".widget.EmberWidgetReceiver"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ember_widget_info" />
+        </receiver>
+
         <!-- WorkManager is initialised on demand with the Hilt worker factory. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
