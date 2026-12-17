@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "footer": "Timing varies a lot between people — sleep, activity, your last meal and metabolic health all shift these windows. Educational only, not medical advice.",
+  "stages": [
+    {
+      "number": 1,
+      "startHour": 0,
+      "endHour": 4,
+      "title": "Fed",
+      "headline": "Still digesting",
+      "summary": "You've eaten recently, so your body is busy absorbing and storing nutrients. Blood sugar rises and insulin is the hormone in charge.",
+      "goDeeper": [
+        "As carbohydrates are digested, glucose enters your blood and blood sugar rises. It usually peaks within about 30–60 minutes of a meal and settles over the next couple of hours, depending on what and how much you ate.",
+        "Beta (β) cells in your pancreas respond by releasing insulin. Insulin tells muscle and fat cells to move GLUT4 glucose transporters to their surface, so they can pull glucose out of the blood.",
+        "Your liver and muscles store some of that glucose as glycogen — long, branched chains of glucose — in a process called glycogenesis. When you eat more carbohydrate than these stores and your current needs can take, the liver can turn some of the excess into fat (de novo lipogenesis). On typical diets this pathway is usually modest.",
+        "Insulin also tells fat tissue to hold on to its stored fat, so fat breakdown (lipolysis) is switched down. Growth signalling through mTOR is active, helping build protein from the amino acids you just absorbed."
+      ],
+      "mightFeel": [
+        "Satisfied and full",
+        "A little sleepy after a big meal"
+      ],
+      "sourceIds": ["lehninger", "anton"]
+    },
+    {
+      "number": 2,
+      "startHour": 4,
+      "endHour": 8,
+      "title": "Post-absorptive",
+      "headline": "Switching to reserves",
+      "summary": "Digestion is winding down. Insulin falls, glucagon rises, and your liver starts releasing stored sugar to keep your blood sugar steady.",
+      "goDeeper": [
+        "Once your last meal has been absorbed, insulin drifts back toward baseline. Alpha (α) cells in your pancreas release more glucagon, the hormone that tells your liver to release glucose.",
+        "Glucagon switches on glycogen phosphorylase in the liver, which breaks glycogen back down into glucose (glycogenolysis). The liver exports this glucose so blood sugar stays in a normal range for your brain and red blood cells, which depend on it.",
+        "With insulin lower, fat cells are no longer held back. Two enzymes — adipose triglyceride lipase (ATGL) and hormone-sensitive lipase (HSL) — start splitting stored triglycerides into free fatty acids and glycerol, which are released into the blood.",
+        "Muscles and other tissues gradually burn more of these fatty acids, saving glucose for the organs that need it most."
+      ],
+      "mightFeel": [
+        "Normal energy",
+        "First hunger cues around your usual mealtimes — they tend to come in waves and pass"
+      ],
+      "sourceIds": ["lehninger", "cahill", "anton"]
+    },
+    {
+      "number": 3,
+      "startHour": 8,
+      "endHour": 12,
+      "title": "Glycogen drawdown",
+      "headline": "Running on stored sugar",
+      "summary": "Your liver is steadily drawing down its glycogen store — and it's already making brand-new glucose as well.",
+      "goDeeper": [
+        "A well-fed adult liver holds roughly 100 grams of glycogen, though estimates vary widely with body size, diet and activity. Through the night and into the morning this store is gradually used to keep your blood sugar steady.",
+        "Your muscles hold even more glycogen, but they can't share it: muscle lacks glucose-6-phosphatase, the enzyme needed to release free glucose into the blood. Muscle glycogen fuels muscle only.",
+        "To protect blood sugar, the liver ramps up gluconeogenesis — literally \"making new glucose\". Its raw materials are lactate (recycled from muscle and red blood cells through the Cori cycle), the amino acid alanine (through the glucose–alanine cycle) and glycerol released from fat breakdown.",
+        "Key gluconeogenesis enzymes include PEPCK (phosphoenolpyruvate carboxykinase), fructose-1,6-bisphosphatase and glucose-6-phosphatase; glucagon and low insulin switch them on. In a classic study that measured liver glycogen directly in fasting volunteers, gluconeogenesis already supplied about 64% of the body's glucose production during the first 22 hours of a fast."
+      ],
+      "mightFeel": [
+        "Hunger that comes and goes",
+        "Many people sleep through this stage"
+      ],
+      "sourceIds": ["rothman", "lehninger", "cahill"]
+    },
+    {
+      "number": 4,
+      "startHour": 12,
+      "endHour": 16,
+      "title": "Metabolic switch begins",
+      "headline": "Fat becomes the main fuel",
+      "summary": "With liver glycogen getting lower, your body leans more on fat, and your liver starts turning some fatty acids into ketones.",
+      "goDeeper": [
+        "Fatty acids released from fat tissue travel to organs like your muscles and liver. Inside mitochondria they are broken down by β-oxidation into acetyl-CoA, which feeds energy production.",
+        "In the liver, when acetyl-CoA builds up faster than it can be used, the mitochondrial enzyme HMG-CoA synthase (HMGCS2) channels it into ketogenesis. This produces the ketone bodies acetoacetate and β-hydroxybutyrate (BHB), which are released into the blood as fuel for other organs.",
+        "Researchers call this shift from mostly glucose to more fat and ketones the \"metabolic switch\". A 2018 review by Anton and colleagues describes it as typically happening somewhere between about 12 and 36 hours after the last meal, depending on how full your liver glycogen was and how active you are. At this point blood ketones are usually only starting to rise and are still low.",
+        "Exercise or a lower-carbohydrate last meal can bring the switch earlier; a large, carbohydrate-rich dinner can push it later."
+      ],
+      "mightFeel": [
+        "Steady energy for many people",
+        "Hunger often easing between waves"
+      ],
+      "sourceIds": ["anton", "lehninger", "decabo"]
+    },
+    {
+      "number": 5,
+      "startHour": 16,
+      "endHour": 24,
+      "title": "Gluconeogenesis and rising ketones",
+      "headline": "Your liver is making its own sugar",
+      "summary": "Liver glycogen keeps shrinking, so newly made glucose covers a growing share of your needs. Ketones keep climbing, and cellular recycling may become more active.",
+      "goDeeper": [
+        "As glycogen dwindles, more of the glucose in your blood comes from gluconeogenesis in the liver (and, as fasting goes on, a smaller amount from the kidneys).",
+        "Blood ketones keep rising, though they are usually still well below the levels seen after several days of fasting.",
+        "The cell's energy sensor AMPK (AMP-activated protein kinase) becomes more active when energy is scarce, while insulin and mTOR growth signalling quiet down. Together this favours using stored energy over building new tissue.",
+        "Autophagy is how cells break down and recycle worn-out parts — a kind of cellular recycling. Fasting and low nutrient signalling are known to stimulate it. But treat online claims with care: most of the strong evidence about how quickly autophagy ramps up with fasting comes from animal and cell studies, and the timing in humans isn't well established. There is no reliable \"autophagy starts at hour X\" number for people."
+      ],
+      "mightFeel": [
+        "Hunger peaking around usual mealtimes, then fading",
+        "A mild headache or irritability for some people — water helps"
+      ],
+      "sourceIds": ["decabo", "mizushima", "anton", "rothman"]
+    },
+    {
+      "number": 6,
+      "startHour": 24,
+      "endHour": 36,
+      "title": "Ketosis deepens",
+      "headline": "Brain starts using ketones",
+      "summary": "Liver glycogen is largely used up around now. Ketones are higher, and your brain takes up more of them as fuel, which spares glucose.",
+      "goDeeper": [
+        "Estimates vary, but liver glycogen is largely depleted somewhere around 24–36 hours into a fast. In the same classic study, gluconeogenesis supplied about 82% of glucose production between hours 22 and 36, and about 96% after that.",
+        "Ketone levels keep rising. Your brain normally runs almost entirely on glucose, but it can take up ketones through monocarboxylate transporters (MCTs) and burn them for energy. The higher blood ketones climb, the more the brain uses them — which reduces how much glucose, and so how much protein breakdown for gluconeogenesis, the body needs. This was first shown in people fasting for several weeks.",
+        "Growth hormone secretion increases during fasting in human studies; one proposed role is helping preserve lean tissue while fat is used for fuel.",
+        "Electrolytes matter more on longer fasts. As insulin falls, your kidneys excrete more sodium and water early on. Light-headedness, headaches or cramps can be signs to drink water, consider a little salt, and stop if you feel unwell. If you take medication — especially for blood pressure or blood sugar — talk to a doctor before fasting this long."
+      ],
+      "mightFeel": [
+        "Tiredness, headache or feeling cold",
+        "Some people feel unusually clear-headed",
+        "Light-headed when standing up? Sit down, drink water, and consider ending your fast"
+      ],
+      "sourceIds": ["rothman", "owen", "ho", "cahill"]
+    },
+    {
+      "number": 7,
+      "startHour": 36,
+      "endHour": null,
+      "title": "Extended fast",
+      "headline": "Extended territory",
+      "summary": "Ketones keep rising over days and the body increasingly spares protein. This is extended fasting — please treat it with care.",
+      "goDeeper": [
+        "In classic starvation studies, ketone levels keep rising over the first several days, and the brain gets an increasing share of its energy from ketones. This lets the body cut back on breaking down protein to make glucose — a protein-sparing adaptation described in detail by George Cahill.",
+        "Extended fasts aren't a test of willpower, and there's no prize for going longer. They carry real risks for some people, including anyone with diabetes or taking blood-sugar or blood-pressure medication, people who are pregnant or breastfeeding, anyone under 18, and anyone with a history of disordered eating.",
+        "If you're thinking about fasting beyond a day and a half, please plan it with a doctor. Stop if you feel faint, confused, have a racing heart, or feel unwell in any way.",
+        "Breaking a long fast gently, with a modest, easy-to-digest meal, is usually more comfortable."
+      ],
+      "mightFeel": [
+        "Fatigue, low mood or poor sleep are common",
+        "Dizziness, confusion or palpitations: stop and get advice"
+      ],
+      "sourceIds": ["cahill", "decabo"]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cahill",
+      "citation": "Cahill GF Jr. Fuel metabolism in starvation. Annual Review of Nutrition. 2006;26:1–22.",
+      "url": "https://doi.org/10.1146/annurev.nutr.26.061505.111258"
+    },
+    {
+      "id": "anton",
+      "citation": "Anton SD, Moehl K, Donahoo WT, et al. Flipping the metabolic switch: understanding and applying the health benefits of fasting. Obesity. 2018;26(2):254–268.",
+      "url": "https://doi.org/10.1002/oby.22065"
+    },
+    {
+      "id": "decabo",
+      "citation": "de Cabo R, Mattson MP. Effects of intermittent fasting on health, aging, and disease. New England Journal of Medicine. 2019;381(26):2541–2551.",
+      "url": "https://doi.org/10.1056/NEJMra1905136"
+    },
+    {
+      "id": "rothman",
+      "citation": "Rothman DL, Magnusson I, Katz LD, Shulman RG, Shulman GI. Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science. 1991;254(5031):573–576.",
+      "url": "https://doi.org/10.1126/science.1948033"
+    },
+    {
+      "id": "owen",
+      "citation": "Owen OE, Morgan AP, Kemp HG, et al. Brain metabolism during fasting. Journal of Clinical Investigation. 1967;46(10):1589–1595.",
+      "url": "https://doi.org/10.1172/JCI105650"
+    },
+    {
+      "id": "ho",
+      "citation": "Ho KY, Veldhuis JD, Johnson ML, et al. Fasting enhances growth hormone secretion and amplifies the complex rhythms of growth hormone secretion in man. Journal of Clinical Investigation. 1988;81(4):968–975.",
+      "url": "https://doi.org/10.1172/JCI113450"
+    },
+    {
+      "id": "mizushima",
+      "citation": "Mizushima N, Yamamoto A, Matsui M, Yoshimori T, Ohsumi Y. In vivo analysis of autophagy in response to nutrient starvation using transgenic mice expressing a fluorescent autophagosome marker. Molecular Biology of the Cell. 2004;15(3):1101–1111.",
+      "url": "https://doi.org/10.1091/mbc.e03-09-0704"
+    },
+    {
+      "id": "lehninger",
+      "citation": "Nelson DL, Cox MM. Lehninger Principles of Biochemistry. 8th ed. New York: W.H. Freeman / Macmillan Learning; 2021. Chapters on carbohydrate metabolism, fatty acid oxidation and hormonal regulation of metabolism.",
+      "url": "https://www.macmillanlearning.com/college/us/product/Lehninger-Principles-of-Biochemistry/p/1319228003"
+    }
+  ]
+}
