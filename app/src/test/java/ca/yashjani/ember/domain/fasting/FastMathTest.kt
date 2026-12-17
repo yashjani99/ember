@@ -68,3 +68,20 @@ class FastMathTest {
         assertTrue(fast("2026-06-01T00:00:00Z", "2026-06-01T16:00:00Z").hitTarget())
     }
 }
+
+class ResolveClockTimeTest {
+    private val zone = ZoneId.of("America/Toronto")
+
+    @Test
+    fun `a time earlier today stays today and a later time means yesterday`() {
+        val now = LocalDateTime.parse("2026-06-02T01:00").atZone(zone).toInstant()
+        assertEquals(
+            LocalDateTime.parse("2026-06-02T00:30").atZone(zone).toInstant(),
+            ca.yashjani.ember.feature.home.resolveClockTime(java.time.LocalTime.of(0, 30), now, zone)
+        )
+        assertEquals(
+            LocalDateTime.parse("2026-06-01T20:00").atZone(zone).toInstant(),
+            ca.yashjani.ember.feature.home.resolveClockTime(java.time.LocalTime.of(20, 0), now, zone)
+        )
+    }
+}

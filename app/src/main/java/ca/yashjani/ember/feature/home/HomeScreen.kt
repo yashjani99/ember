@@ -43,7 +43,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ca.yashjani.ember.R
 import ca.yashjani.ember.core.designsystem.component.ButtonVariant
-import ca.yashjani.ember.core.designsystem.component.DateTimePickerDialog
 import ca.yashjani.ember.core.designsystem.component.PrimaryButton
 import ca.yashjani.ember.core.designsystem.component.ProgressRing
 import ca.yashjani.ember.core.designsystem.component.StageCard
@@ -152,7 +151,7 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxWidth().testTag(HOME_PRIMARY_BUTTON_TAG)
             )
             if (active == null) {
-                TextButton(onClick = { pickBackdate = true }) { Text("I started earlier…") }
+                TextButton(onClick = { pickBackdate = true }) { Text("Already fasting? Set when you started") }
             }
 
             Spacer(Modifier.height(Spacing.lg))
@@ -214,10 +213,12 @@ fun HomeScreen(
         )
     }
     if (pickStart && active != null) {
-        DateTimePickerDialog(
+        StartTimeSheet(
             title = "When did this fast start?",
-            initial = active.startAt,
+            now = java.time.Instant.now(),
             zone = state.zone,
+            targetMinutes = active.targetMinutes,
+            initial = active.startAt,
             onDismiss = { pickStart = false },
             onConfirm = {
                 pickStart = false
@@ -226,10 +227,11 @@ fun HomeScreen(
         )
     }
     if (pickBackdate) {
-        DateTimePickerDialog(
-            title = "When did you start?",
-            initial = java.time.Instant.now(),
+        StartTimeSheet(
+            title = "Started earlier?",
+            now = java.time.Instant.now(),
             zone = state.zone,
+            targetMinutes = state.targetMinutes,
             onDismiss = { pickBackdate = false },
             onConfirm = {
                 pickBackdate = false
@@ -259,7 +261,8 @@ private fun Header(name: String?, rhythm: String, onRhythmClick: () -> Unit) {
         when (LocalTime.now().hour) {
             in 5..11 -> "Good morning"
             in 12..17 -> "Good afternoon"
-            else -> "Good evening"
+            in 18..23 -> "Good evening"
+            else -> "Hello, night owl"
         }
     Row(Modifier.fillMaxWidth().padding(top = Spacing.lg), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
