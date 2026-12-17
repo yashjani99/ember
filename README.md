@@ -12,16 +12,25 @@ The full product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Status
 
-Done: Phases 0–6 and most of Phase 7 (see docs/PLAN.md §11).
+All phases (0–10) of docs/PLAN.md are implemented:
 
-- Design system, fasting engine + Home timer, sourced stage cards, schedules and alerts,
-  history/streaks/levels/badges/goals, home-screen widget.
-- Health logs (weight/BMI, glucose, blood pressure) with Health Connect sync and trend charts
-  with fasting bands. A Health Connect settings toggle/permission screen is still to come.
+- Design system, fasting engine + Home timer (including "started earlier" backdating),
+  sourced stage cards, schedules and alerts, history/streaks/levels/badges/goals, widget.
+- Health logs with Health Connect sync and trend charts with fasting bands.
+- Chatty onboarding with safety check and permissions, spotlight tour (replayable).
+- Settings: units, height, logs, Health Connect, encrypted Google Drive backup/restore,
+  CSV export, app lock (hides the app in Recents), delete-all, privacy policy, sources.
+- Weekly recap (Sunday ~6 pm) with a shareable card; splash screen.
 
-Not started yet: Phase 8 (onboarding + tour), Phase 9 (settings screen, Drive backup, CSV
-export, delete-all, app lock, privacy policy), Phase 10 (weekly recap, polish, splash).
-The Settings tab is a placeholder; the recap and backup workers are no-op stubs.
+### Google Drive backup setup (one-time)
+
+Drive backup needs an OAuth client in Google Cloud. No secret is stored in the app.
+
+1. In Google Cloud Console, create a project, enable the **Google Drive API**, and set up the
+   OAuth consent screen. "Testing" mode is fine; add your Google account as a test user.
+2. Create an **OAuth client ID** of type **Android** with package `ca.yashjani.ember` and your
+   signing key's SHA-1. For debug builds, get it with `.\gradlew.bat signingReport`.
+3. Reinstall. Settings → Back up now then asks you to pick an account.
 
 ## Requirements (Windows)
 
