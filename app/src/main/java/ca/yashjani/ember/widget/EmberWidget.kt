@@ -40,6 +40,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Spacer
 import androidx.glance.layout.fillMaxSize
+import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
@@ -140,7 +141,8 @@ class EmberWidget : GlanceAppWidget() {
                     AndroidRemoteViews(
                         RemoteViews(context.packageName, R.layout.widget_chronometer).apply {
                             setChronometer(R.id.widget_chronometer, SystemClock.elapsedRealtime() - elapsed.toMillis(), null, true)
-                        }
+                        },
+                        modifier = GlanceModifier.fillMaxWidth()
                     )
                 } else {
                     Text("READY", style = TextStyle(color = accent, fontSize = 10.sp, fontWeight = FontWeight.Bold))

@@ -264,7 +264,7 @@ private fun Header(name: String?, rhythm: String, onRhythmClick: () -> Unit) {
             in 5..11 -> "Good morning"
             in 12..17 -> "Good afternoon"
             in 18..23 -> "Good evening"
-            else -> "Hello, night owl"
+            else -> "Still up"
         }
     Row(Modifier.fillMaxWidth().padding(top = Spacing.lg), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {

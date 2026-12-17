@@ -66,6 +66,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ca.yashjani.ember.R
 import ca.yashjani.ember.core.designsystem.component.ButtonVariant
 import ca.yashjani.ember.core.designsystem.component.Confetti
+import ca.yashjani.ember.core.designsystem.component.EmberLogo
 import ca.yashjani.ember.core.designsystem.component.PrimaryButton
 import ca.yashjani.ember.core.designsystem.theme.EmberTheme
 import ca.yashjani.ember.core.designsystem.theme.Spacing
@@ -196,13 +197,10 @@ private fun ColumnScope.StepContent(step: Step, s: UserSettings, draft: Draft, v
                 if (reduce) scale.snapTo(1f) else scale.animateTo(1f, spring(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow))
             }
             Spacer(Modifier.height(Spacing.xxl))
-            Image(
-                painterResource(R.drawable.splash_icon),
-                contentDescription = null,
+            EmberLogo(
+                size = 160.dp,
                 modifier =
                     Modifier
-                        .size(160.dp)
-                        .clip(CircleShape)
                         .align(Alignment.CenterHorizontally)
                         .graphicsLayer {
                             scaleX = scale.value
@@ -213,6 +211,7 @@ private fun ColumnScope.StepContent(step: Step, s: UserSettings, draft: Draft, v
             Text(
                 "Hi! Welcome to Ember.",
                 style = MaterialTheme.typography.headlineLarge,
+                textAlign = TextAlign.Center,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
             Text(
@@ -275,8 +274,8 @@ private fun ColumnScope.StepContent(step: Step, s: UserSettings, draft: Draft, v
             }
             Spacer(Modifier.height(Spacing.md))
             Text(
-                "Your fast: ${timeFmt.format(draft.startTime)} → ${timeFmt.format(end)}. " +
-                    "Eating window: ${timeFmt.format(end)} – ${timeFmt.format(draft.startTime)}.",
+                "Fasting: ${timeFmt.format(draft.startTime)} → ${timeFmt.format(end)}\n" +
+                    "Eating window: ${timeFmt.format(end)} – ${timeFmt.format(draft.startTime)}",
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
@@ -468,11 +467,7 @@ private fun ColumnScope.StepContent(step: Step, s: UserSettings, draft: Draft, v
             Box(Modifier.fillMaxWidth().height(320.dp)) {
                 Confetti(key = "done")
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Image(
-                        painterResource(R.drawable.splash_icon),
-                        contentDescription = null,
-                        modifier = Modifier.size(120.dp).clip(CircleShape)
-                    )
+                    EmberLogo(120.dp)
                     Spacer(Modifier.height(Spacing.lg))
                     Text(
                         "You're all set${s.name?.let {

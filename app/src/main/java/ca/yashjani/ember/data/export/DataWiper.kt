@@ -15,6 +15,8 @@ import ca.yashjani.ember.work.Notifications
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * "Delete all data" (plan §21): wipes every table, all settings, the backup key and exports, cancels
@@ -35,7 +37,7 @@ constructor(
     private val background: BackgroundScheduler
 ) {
     /** Returns null on success, or a message if the Drive backup couldn't be deleted (local data is wiped regardless). */
-    suspend fun wipe(alsoDrive: Boolean): String? {
+    suspend fun wipe(alsoDrive: Boolean): String? = withContext(Dispatchers.IO) {
         val driveProblem =
             if (alsoDrive) {
                 when (val r = backup.deleteRemote()) {
@@ -55,6 +57,6 @@ constructor(
         alarms.rescheduleAll()
         EmberWidget().updateAll(context)
         Notifications.createChannels(context)
-        return driveProblem
+        driveProblem
     }
 }

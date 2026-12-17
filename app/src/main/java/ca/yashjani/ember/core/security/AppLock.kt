@@ -27,6 +27,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import ca.yashjani.ember.R
+import ca.yashjani.ember.core.designsystem.component.EmberLogo
 import ca.yashjani.ember.core.designsystem.component.PrimaryButton
 import ca.yashjani.ember.core.designsystem.theme.Spacing
 import javax.inject.Inject
@@ -105,7 +106,7 @@ fun LockScreen(onUnlock: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(Spacing.lg, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, modifier = Modifier.size(140.dp))
+            EmberLogo(140.dp)
             Text("Ember is locked", style = MaterialTheme.typography.headlineMedium)
             PrimaryButton("Unlock", onUnlock)
         }
