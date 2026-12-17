@@ -12,8 +12,16 @@ The full product and build plan is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Status
 
-Phase 0 (project setup) is done: navigation skeleton with placeholder tabs, an encrypted Room
-database, DataStore and Hilt.
+Done: Phases 0–6 and most of Phase 7 (see docs/PLAN.md §11).
+
+- Design system, fasting engine + Home timer, sourced stage cards, schedules and alerts,
+  history/streaks/levels/badges/goals, home-screen widget.
+- Health logs (weight/BMI, glucose, blood pressure) with Health Connect sync and trend charts
+  with fasting bands. A Health Connect settings toggle/permission screen is still to come.
+
+Not started yet: Phase 8 (onboarding + tour), Phase 9 (settings screen, Drive backup, CSV
+export, delete-all, app lock, privacy policy), Phase 10 (weekly recap, polish, splash).
+The Settings tab is a placeholder; the recap and backup workers are no-op stubs.
 
 ## Requirements (Windows)
 
