@@ -14,6 +14,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import ca.yashjani.ember.core.time.TimeSource
 import ca.yashjani.ember.data.settings.SettingsRepository
+import ca.yashjani.ember.feature.recap.RecapWorker
 import ca.yashjani.ember.widget.EmberWidget
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject

@@ -58,6 +58,8 @@ import ca.yashjani.ember.core.time.toShortString
 import ca.yashjani.ember.core.time.toSpokenString
 import ca.yashjani.ember.domain.fasting.duration
 import ca.yashjani.ember.domain.stages.Stage
+import ca.yashjani.ember.feature.onboarding.TourKeys
+import ca.yashjani.ember.feature.onboarding.tourTarget
 import ca.yashjani.ember.feature.stages.stageIllustration
 import java.time.Duration
 import java.time.LocalTime
@@ -112,7 +114,7 @@ fun HomeScreen(
                             (stage?.let { ", Stage ${it.number}, ${it.headline}" } ?: "")
                     },
                 pulseKey = stage?.number,
-                modifier = Modifier.fillMaxWidth(0.88f).testTag(HOME_RING_TAG)
+                modifier = Modifier.fillMaxWidth(0.88f).testTag(HOME_RING_TAG).tourTarget(TourKeys.RING)
             ) {
                 RingCenter(state)
             }
@@ -165,7 +167,7 @@ fun HomeScreen(
                     illustration = stageIllustration(stage.number),
                     state = StageCardState.Current,
                     onClick = { onOpenStages(stage.number) },
-                    modifier = Modifier.testTag(HOME_STAGE_CARD_TAG)
+                    modifier = Modifier.testTag(HOME_STAGE_CARD_TAG).tourTarget(TourKeys.STAGE)
                 )
             } else {
                 ExploreStagesCard(
@@ -384,7 +386,7 @@ private fun ExploreStagesCard(lastFastText: String?, onClick: () -> Unit) {
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth().testTag(HOME_STAGE_CARD_TAG)
+        modifier = Modifier.fillMaxWidth().testTag(HOME_STAGE_CARD_TAG).tourTarget(TourKeys.STAGE)
     ) {
         Column(Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text("What happens while you fast?", style = MaterialTheme.typography.titleLarge)
