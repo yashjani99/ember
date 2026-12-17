@@ -19,6 +19,18 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SchedulesRoute
 
+@Serializable data object BadgesRoute
+
+@Serializable data object GoalsRoute
+
+@Serializable data object SettingsRoute
+
+@Serializable data object PrivacyRoute
+
+@Serializable data object SourcesRoute
+
+@Serializable data object RecapRoute
+
 /** Bottom bar tabs, in display order (plan §7): Home · History · Logs · Profile. */
 enum class TopLevelDestination(val route: Any, @param:StringRes val labelRes: Int, @param:DrawableRes val iconRes: Int) {
     HOME(HomeRoute, R.string.tab_home, R.drawable.ic_tab_home),
